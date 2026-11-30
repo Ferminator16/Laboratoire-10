@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/android:2024.01
+    steps:
+      - checkout
+      - run:
+          name: Rendre gradlew exécutable
+          command: chmod +x gradlew
+      - run:
+          name: Build
+          command: ./gradlew assembleDebug
+      - run:
+          name: Tests unitaires
+          command: ./gradlew testDebugUnitTest
+
+workflows:
+  main:
+    jobs:
+      - build-and-test
